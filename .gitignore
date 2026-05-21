@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+dist/
+build/
+*.spec
+
+# Configuration with secrets
+config.yaml
+
+# Database
+*.db
+*.db-shm
+*.db-wal
+
+# Local data (audio cache, recordings, AI cache)
+data/audio/
+data/recordings/
+data/ai_cache/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo

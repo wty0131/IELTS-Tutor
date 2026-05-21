@@ -1,0 +1,118 @@
+# IELTS Tutor Configuration
+# Copy this file to config.yaml and fill in your settings
+
+app:
+  name: "IELTS Tutor"
+  version: "0.1.0"
+  language: "zh-CN"
+
+difficulty:
+  band_min: 6.5
+  band_max: 7.5
+  fk_mapping:
+    - { fk_min: 0, fk_max: 30, band: 8.0 }
+    - { fk_min: 30, fk_max: 50, band: 7.0 }
+    - { fk_min: 50, fk_max: 60, band: 6.0 }
+    - { fk_min: 60, fk_max: 70, band: 5.0 }
+  awl_adjustment:
+    - { density_min: 0.12, adjustment: 0.5 }
+    - { density_min: 0.08, adjustment: 0.3 }
+    - { density_min: 0.05, adjustment: 0.0 }
+    - { density_min: 0.0, adjustment: -0.3 }
+
+scraping:
+  proxy: ""
+  sources:
+    bbc:
+      enabled: true
+      rss_url: "https://feeds.bbci.co.uk/news/rss.xml"
+      rate_limit_seconds: 5
+      max_articles_per_fetch: 10
+    guardian:
+      enabled: true
+      rss_url: "https://www.theguardian.com/international/rss"
+      rate_limit_seconds: 5
+      max_articles_per_fetch: 10
+    economist:
+      enabled: false
+      rss_url: "https://www.economist.com/international/rss"
+      rate_limit_seconds: 10
+      max_articles_per_fetch: 5
+    nature:
+      enabled: true
+      rss_url: "https://www.nature.com/nature.rss"
+      rate_limit_seconds: 5
+      max_articles_per_fetch: 5
+    chinadaily:
+      enabled: true
+      rss_url: "https://www.chinadaily.com.cn/rss/world_rss.xml"
+      rate_limit_seconds: 3
+      max_articles_per_fetch: 10
+    globaltimes:
+      enabled: true
+      rss_url: "https://www.globaltimes.cn/rss/index.xml"
+      rate_limit_seconds: 3
+      max_articles_per_fetch: 10
+    sixthtone:
+      enabled: true
+      rss_url: "https://www.sixthtone.com/rss"
+      rate_limit_seconds: 3
+      max_articles_per_fetch: 8
+    shine:
+      enabled: true
+      rss_url: "https://www.shine.cn/rss"
+      rate_limit_seconds: 3
+      max_articles_per_fetch: 8
+    scmp:
+      enabled: false
+      rss_url: "https://www.scmp.com/rss/91/rss.xml"
+      rate_limit_seconds: 5
+      max_articles_per_fetch: 10
+  scheduler:
+    interval_hours: 24
+    auto_fetch: false
+
+ai:
+  provider: "deepseek"
+  model: "deepseek-chat"
+  base_url: "https://api.deepseek.com"
+  api_key: ""  # Put your API key here, or set ANTHROPIC_API_KEY env var
+  api_key_env: "ANTHROPIC_API_KEY"
+  max_tokens: 4096
+  temperature_generation: 0.7
+  temperature_review: 0.0
+  self_review_enabled: true
+  cache_responses: true
+
+database:
+  path: "data/ielts_tutor.db"
+
+ui:
+  window_width: 1200
+  window_height: 800
+  font_size_normal: 14
+  font_size_reading: 16
+  sidebar_width: 200
+  theme: "light"
+
+modules:
+  reading:
+    timed_reading_minutes: 20
+    words_per_page: 500
+  listening:
+    default_speed: 1.0
+    speed_options: [0.75, 1.0, 1.25, 1.5]
+  speaking:
+    part2_prep_seconds: 60
+    part2_speak_seconds: 120
+    part1_answer_seconds: 30
+    part3_answer_seconds: 60
+  writing:
+    task1_time_minutes: 20
+    task2_time_minutes: 40
+    task1_min_words: 150
+    task2_min_words: 250
+  vocabulary:
+    daily_new_words: 15
+    max_review_per_day: 50
+    mastery_threshold: 0.9

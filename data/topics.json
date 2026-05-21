@@ -1,0 +1,64 @@
+{
+  "ielts_topics": [
+    {
+      "id": "environment",
+      "name": "Environment",
+      "name_cn": "环境",
+      "subtopics": ["climate_change", "pollution", "conservation", "renewable_energy", "biodiversity"]
+    },
+    {
+      "id": "technology",
+      "name": "Technology",
+      "name_cn": "科技",
+      "subtopics": ["artificial_intelligence", "internet", "robotics", "data_privacy", "digital_transformation"]
+    },
+    {
+      "id": "education",
+      "name": "Education",
+      "name_cn": "教育",
+      "subtopics": ["higher_education", "online_learning", "language_acquisition", "education_policy", "academic_research"]
+    },
+    {
+      "id": "health",
+      "name": "Health & Medicine",
+      "name_cn": "健康与医疗",
+      "subtopics": ["public_health", "mental_health", "medical_technology", "nutrition", "healthcare_systems"]
+    },
+    {
+      "id": "society",
+      "name": "Society & Culture",
+      "name_cn": "社会与文化",
+      "subtopics": ["globalization", "urbanization", "immigration", "aging_population", "gender_equality"]
+    },
+    {
+      "id": "economy",
+      "name": "Economy & Business",
+      "name_cn": "经济与商业",
+      "subtopics": ["international_trade", "labor_market", "economic_inequality", "startup_culture", "sustainable_development"]
+    },
+    {
+      "id": "government",
+      "name": "Government & Policy",
+      "name_cn": "政府与政策",
+      "subtopics": ["international_relations", "public_policy", "law_and_justice", "democracy", "taxation"]
+    },
+    {
+      "id": "science",
+      "name": "Science & Research",
+      "name_cn": "科学研究",
+      "subtopics": ["space_exploration", "neuroscience", "genetics", "physics", "scientific_method"]
+    },
+    {
+      "id": "media",
+      "name": "Media & Communication",
+      "name_cn": "媒体与传播",
+      "subtopics": ["social_media", "journalism", "advertising", "fake_news", "entertainment"]
+    },
+    {
+      "id": "arts",
+      "name": "Arts & Creativity",
+      "name_cn": "艺术与创意",
+      "subtopics": ["literature", "visual_arts", "music", "architecture", "cultural_heritage"]
+    }
+  ]
+}
