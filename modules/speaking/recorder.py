@@ -106,14 +106,28 @@ class AudioRecorder:
         return (in_data, __import__("pyaudio").paContinue)
 
 
+# 模块级 Whisper 模型缓存：首次加载后常驻内存，避免每次转写重复加载（原实现每次 load_model）
+_WHISPER_MODEL = None
+_WHISPER_MODEL_NAME = "base"
+
+
+def _get_whisper_model():
+    """惰性加载并缓存 whisper 模型实例（线程安全由 GIL 保证，首次调用即加载一次）。"""
+    global _WHISPER_MODEL
+    if _WHISPER_MODEL is None:
+        import whisper
+        _WHISPER_MODEL = whisper.load_model(_WHISPER_MODEL_NAME)  # base model for speed
+    return _WHISPER_MODEL
+
+
 def transcribe_audio(file_path: str) -> str:
     """
     Transcribe audio file to text using local Whisper.
     Returns transcribed text or empty string on failure.
     """
     try:
-        import whisper
-        model = whisper.load_model("base")  # base model for speed
+        import whisper  # noqa: F401  (确保模块可用性检查与 _get_whisper_model 内一致)
+        model = _get_whisper_model()
         result = model.transcribe(file_path)
         return result.get("text", "").strip()
     except ImportError:
