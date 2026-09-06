@@ -9,6 +9,10 @@ build/
 
 # Configuration with secrets
 config.yaml
+.env
+.env.*
+!.env.example
+.venv/
 
 # Database
 *.db
